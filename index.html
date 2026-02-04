@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Epilogue:ital,wght@0,100..900;1,100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Intro section with dropdown navigation</title>
+
+    <style>
+      body {
+        font-family: Epilogue;
+        padding: 20px;
+      }
+      .top {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .left-top {
+        display: flex;
+        gap: 30px;
+        width: 400px;
+      }
+      .left-top img {
+        width: 100px;
+        height: 30px;
+        padding-top: 20px;
+      }
+
+      .navbar {
+        display: flex;
+        gap: 20px;
+      }
+      .navbar button:hover {
+        color: gray;
+      }
+      .navbar button {
+        position: relative;
+        width: 150px;
+        height: 30px;
+        text-align: start;
+
+        padding-top: 15px;
+        border: 0;
+        background-color: transparent;
+        font-size: 20px;
+      }
+      .image-1 {
+        position: absolute;
+        top: 0px;
+      }
+      .image-2 {
+        position: absolute;
+        top: 0px;
+      }
+      #imagepos.active {
+        display: none;
+      }
+      #imagepos2.active {
+        display: none;
+      }
+      .image-pos {
+        position: absolute;
+        top: 0px;
+      }
+      .image-pos2 {
+        position: absolute;
+        top: 0px;
+      }
+      .navbar button img {
+        width: 30px;
+        height: 20px;
+      }
+      .right-top {
+        display: flex;
+        gap: 20px;
+        font-size: 20px;
+      }
+
+      .p {
+        border: solid 2px black;
+        background-color: black;
+        color: white;
+        border-radius: 10px;
+        padding: 10px;
+        margin-top: 5px;
+      }
+      .p:hover {
+        background-color: white;
+        color: black;
+      }
+      .container {
+        width: 80%;
+        display: flex;
+        margin-left: 150px;
+        padding-top: 50px;
+        gap: 100px;
+      }
+      .left-cont {
+        flex: 1;
+      }
+      .right-cont img {
+        width: 400px;
+      }
+      h1 {
+        font-size: 80px;
+        width: 80%;
+      }
+      .left-cont p {
+        font-size: 20px;
+        width: 70%;
+        color: gray;
+        font-weight: 500;
+        padding-bottom: 30px;
+      }
+      .left-cont button {
+        background-color: black;
+        color: white;
+        padding: 15px;
+        font-size: 20px;
+        font-weight: 600;
+        border-radius: 10px;
+      }
+      .left-cont button:hover {
+        color: black;
+        background-color: white;
+      }
+      .icons {
+        padding-top: 20px;
+        padding-left: 10px;
+        display: flex;
+        gap: 40px;
+      }
+      .icons img {
+        width: 70px;
+        height: 20px;
+      }
+      #nav1.active {
+        display: none;
+      }
+      .navbar1 {
+        position: absolute;
+        top: 90px;
+        left: 150px;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 5px 5px 20px gray;
+        background-color: white;
+        display: flex;
+        flex-direction: column;
+        width: 150px;
+        gap: 20px;
+      }
+      #nav2.active {
+        display: none;
+      }
+      .navbar2 {
+        position: absolute;
+        top: 90px;
+        left: 300px;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 5px 5px 20px gray;
+        background-color: white;
+        display: flex;
+        flex-direction: column;
+        width: 150px;
+        gap: 20px;
+      }
+      .navbar1 button {
+        background-color: transparent;
+        border: 0;
+        display: flex;
+        gap: 20px;
+      }
+      #image1.active {
+        display: none;
+      }
+      #image2.active {
+        display: none;
+      }
+      .burger {
+        display: none;
+      }
+      #menu.active {
+        display: none;
+      }
+      .menu {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+        gap: 20px;
+        padding: 20px;
+        background-color: white;
+        position: absolute;
+        top: 30px;
+        padding-top: 20px;
+        height: 1000px;
+        font-size: 20px;
+      }
+      .menu button {
+        background-color: transparent;
+        border: 0;
+        text-align: left;
+        padding-left: 40px;
+
+        font-size: 20px;
+        padding-bottom: 20px;
+      }
+      .menu p {
+        margin: 0;
+        text-align: center;
+      }
+
+      @media screen and (max-width: 500px) {
+        .container {
+          margin-left: 0;
+          display: flex;
+          flex-direction: column-reverse;
+          gap: 20px;
+        }
+        .navbar {
+          display: none;
+        }
+        .right-top {
+          display: none;
+        }
+        .left-cont {
+          text-align: center;
+        }
+        .left-cont button {
+          margin-left: 40px;
+          margin-bottom: 20px;
+        }
+        .left-cont h1 {
+          width: 400px;
+          font-size: 40px;
+          padding-left: 0;
+        }
+        .left-cont p {
+          width: 400px;
+        }
+        .burger {
+          position: absolute;
+          top: 50px;
+          left: 400px;
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <div class="left-top">
+        <img src="images/logo.svg" />
+        <div class="navbar">
+          <button class="btn-1">
+            Features
+            <img
+              src="images/icon-arrow-down.svg"
+              class="image-1"
+              id="image1"
+            /><img
+              src="images/icon-arrow-up.svg"
+              class="image-pos active"
+              id="imagepos"
+            />
+          </button>
+          <button class="btn-2">
+            Company
+            <img
+              src="images/icon-arrow-down.svg"
+              class="image-2"
+              id="image2"
+            /><img
+              src="images/icon-arrow-up.svg"
+              class="image-pos active"
+              id="imagepos2"
+            />
+          </button>
+          <button>Careers</button>
+          <button>About</button>
+        </div>
+      </div>
+      <div class="right-top">
+        <p>Login</p>
+        <p class="p">Register</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="left-cont">
+        <h1>Make remote work</h1>
+        <p>
+          Get your team in sync, no matter your location. Streamline processes,
+          create team rituals, and watch productivity soar.
+        </p>
+        <button>Learn more</button>
+        <div class="icons">
+          <img src="images/client-databiz.svg" />
+          <img src="images/client-maker.svg" />
+          <img src="images/client-meet.svg" />
+          <img src="images/client-audiophile.svg" />
+        </div>
+      </div>
+      <div class="right-cont">
+        <img src="images/image-hero-desktop.png" />
+      </div>
+    </div>
+    <nav class="navbar1 active" id="nav1">
+      <button><img src="images/icon-todo.svg" />Todo List</button>
+      <button><img src="images/icon-calendar.svg" />Calendar</button>
+      <button><img src="images/icon-reminders.svg" />reminders</button>
+      <button><img src="images/icon-planning.svg" />Planning</button>
+    </nav>
+    <nav class="navbar2 active" id="nav2">
+      <span>History</span>
+      <span>Our Team</span>
+      <span>Blog</span>
+    </nav>
+    <img src="images/icon-menu.svg" class="burger" />
+    <div class="menu active" id="menu">
+      <span>Features</span>
+      <button><img src="images/icon-todo.svg" />Todo List</button>
+      <button><img src="images/icon-calendar.svg" />Calendar</button>
+      <button><img src="images/icon-reminders.svg" />reminders</button>
+      <button><img src="images/icon-planning.svg" />Planning</button>
+      <span>Company</span>
+      <button>History</button>
+      <button>Our Team</button>
+      <button>Blog</button>
+      <span>Careers</span>
+      <span>About</span>
+      <p class="ps">Login</p>
+      <p>Register</p>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
